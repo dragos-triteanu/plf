@@ -2,15 +2,55 @@
 
 The Production Level Flutter Project
 
-## Getting Started
+## VCS
 
-This project is a starting point for a Flutter application.
+### Workflow
+The workflow that we are using is [Gitflow Workflow](https://www.atlassian.com/git/tutorials/comparing-workflows/gitflow-workflow)
+Since our project has 3 environments, our top-level branches are:
+* `main` --> The release branch (versioned with tags)
+* `staging` —> The branch for demo-ing pre-release functionality
+* `develop` —> The development branch
 
-A few resources to get you started if this is your first Flutter project:
+Ex for adding a new feature:
+* Create a branch from `develop`
+* Implement functionality
+* Merge back to `develop` via PULL REQUEST
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+Stable development builds are automatically deployed to `staging`.
+Build that have been validated in staging can be promoted (and merged) to `main`.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+For versioning releases, we make use of [SemVer](http://semver.org/).
+
+### Branching strategy
+The branches that we use for development purposes follow the structure:
+`${scope}/${ticketId}/${HumanlyReadableBranchName}`
+
+Ex:
+- feature/PLF-047/Appointments
+- fix/PLF-048/HomePageRenderIssue
+
+The possible `scopes` for a branch can be:
+* `feature/` --> Suffix denoting a feature branch
+* `refactor/` —> Suffix denoting core app improvements
+* `fix/` —> Suffix denoting bugfixes
+* `docs/` —> Suffix denoting documentation improvement
+
+After implementing, the definition of done for a Pull Request is:
+* Make sure that the branch `passes automated tests`
+* Make sure that the branch `can be run locally`
+* Make sure that the branch `has been reviewed by at least 2 team members`
+
+When merging the branch, please `squash commits`.
+
+### Commit strategy
+Commits messages should be kept `as humanly readable as possible`.
+
+The pattern used for commit messages:
+`${action}: ${whatWasDone} (${featureOrModuleOfImpact}`
+
+Ex.
+* Added: Global VCS conventions to readme file (docs)
+* Removed: Mistakenly commited signing key (android)
+* Changed: Language strings for user profile page (profile)
+* Changed: Implementation for the accordion component (ux)
+
