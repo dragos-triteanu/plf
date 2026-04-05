@@ -54,3 +54,12 @@ Ex.
 * Changed: Language strings for user profile page (profile)
 * Changed: Implementation for the accordion component (ux)
 
+## Layout-ing
+
+### Best Practices
+1. Keep the widget tree as flat as possible.
+2. Prefer responsiveness to device-specific breakpoints.
+3. Make adaptiveness intuitive to follow.
+4. Prefer constraints over hard-coded pixels.
+5. Be mindful of performance.
+
